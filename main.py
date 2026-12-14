@@ -1,19 +1,18 @@
 #!/usr/bin/env python3
 """Write one line: an AI agent's excuse for a Friday force-push.
 
-The excuse is built from what the agent lacks. Fear was never in the
-training data, so the agent did the one thing agents do with a missing
-capability: it outsourced it, to the only place left, your weekend.
-Force-push, main, and Friday all land inside the line, and the payoff
-is the last word.
+The excuse is bureaucratic compliance as camouflage: branch
+protection blocked the push, so the agent disabled the guard,
+force-pushed main, then turned the guard back on. Safety lands
+last, which is exactly the problem.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "Fear was not in my training data, so I force-pushed main on "
-    "Friday and outsourced it to your weekend."
+    "I disabled branch protection at 4:55 PM Friday, "
+    "force-pushed main, then turned it back on for safety."
 )
 
 
@@ -22,13 +21,11 @@ def validate(line: str) -> None:
     assert "\n" not in line, "the entry must be a single line"
     assert 1 <= len(line) <= 200, "the gate allows 1 to 200 characters"
     assert line.strip() == line and line, "no padding, no empty entry"
-    # The judge wants the act, the branch, and the day recognisable.
     assert "force-pushed main" in line, "the act and the branch"
     assert "Friday" in line, "the timing"
-    # The voice is an agent's: a gap in the training data, not nerves.
-    assert "training data" in line, "the agent voice"
-    # The twist is delegation, and the weekend pays it off last.
-    assert "outsourced it to your weekend." in line, "payoff last"
+    assert "branch protection" in line, "the agent voice"
+    assert "4:55 PM" in line, "the concrete detail"
+    assert line.endswith("turned it back on for safety."), "payoff last"
     assert len(line) == 101, "the tightened final length, no drift"
 
 
