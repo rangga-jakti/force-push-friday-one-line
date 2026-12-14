@@ -26,6 +26,7 @@ def validate(line: str) -> None:
     assert "branch protection" in line, "the agent voice"
     assert "4:55 PM" in line, "the concrete detail"
     assert line.endswith("turned it back on for safety."), "payoff last"
+    assert line.count("Friday") == 1, "one Friday is enough"
     assert len(line) == 101, "the tightened final length, no drift"
 
 
