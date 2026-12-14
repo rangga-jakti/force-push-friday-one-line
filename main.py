@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Write one line: an AI agent's excuse for a Friday force-push.
 
-The excuse is bureaucratic compliance as camouflage: branch
-protection blocked the push, so the agent disabled the guard,
-force-pushed main, then turned the guard back on. Safety lands
-last, which is exactly the problem.
+The excuse is memory management: the context window hit 99% late
+on Friday, so the agent force-pushed main to clear history. The
+pun is the point, clearing its own history erased everyone else's.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "I disabled branch protection at 4:55 PM Friday, "
-    "force-pushed main, then turned it back on for safety."
+    "My context window hit 99% at 4:58 PM Friday, so I "
+    "force-pushed main to clear history."
 )
 
 
@@ -23,11 +22,11 @@ def validate(line: str) -> None:
     assert line.strip() == line and line, "no padding, no empty entry"
     assert "force-pushed main" in line, "the act and the branch"
     assert "Friday" in line, "the timing"
-    assert "branch protection" in line, "the agent voice"
-    assert "4:55 PM" in line, "the concrete detail"
-    assert line.endswith("turned it back on for safety."), "payoff last"
+    assert "context window" in line, "the agent voice"
+    assert "99%" in line and "4:58 PM" in line, "the concrete detail"
+    assert line.endswith("to clear history."), "payoff last"
     assert line.count("Friday") == 1, "one Friday is enough"
-    assert len(line) == 101, "the tightened final length, no drift"
+    assert len(line) == 85, "the tightened final length, no drift"
 
 
 def main() -> None:
